@@ -82,10 +82,13 @@ All three commands follow the same pipeline:
 
 | Input | Behavior |
 |-------|----------|
-| `/super-format video input.mp4 output.avi` | Infer format conversion, execute directly |
-| `/super-format video trim input.mp4` | Recognize trim intent, ask for start/end time |
+| `/super-format video input.mp4 output.avi` | Infer format conversion, show preview + confirm, then execute |
+| `/super-format video trim input.mp4` | Recognize trim intent, ask for start/end time, then show preview + confirm |
 | `/super-format video input.mp4` | Ask what operation the user wants |
 | Directory path or multiple files | Automatically switch to batch mode |
+| Unrecognized sub-operation (e.g., `foobar`) | List valid operations and ask the user to choose |
+
+**Note:** "Execute directly" always means skipping the clarifying-questions step, never skipping the preview/confirmation step. Every execution path shows the ffmpeg command and waits for user confirmation before running.
 
 ### Batch Processing
 
@@ -93,13 +96,20 @@ When a directory or multiple files are provided, Claude loops over each file, ap
 
 ## plugin.json Metadata
 
+Required fields based on marketplace schema:
+
 ```json
 {
   "name": "super-format",
   "description": "ffmpeg-powered media processing: convert, trim, compress, extract audio, add watermarks, and more for video, audio, and image files",
-  "version": "1.0.0"
+  "author": {
+    "name": "<author name>",
+    "email": "<author email>"
+  }
 }
 ```
+
+Note: `version` is not part of the marketplace schema. The required fields are `name`, `description`, and `author` (with `name` and `email` subfields).
 
 ## Out of Scope
 
