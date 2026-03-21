@@ -1,0 +1,8 @@
+{
+  "name": "super-format",
+  "description": "ffmpeg-powered media processing: convert, trim, compress, extract audio, add watermarks, and more for video, audio, and image files",
+  "author": {
+    "name": "Leon Luo",
+    "email": "leon@example.com"
+  }
+}
