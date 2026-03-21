@@ -31,7 +31,7 @@ If missing, guide user to install:
 | Operation | One-liner |
 |-----------|-----------|
 | Convert video | `ffmpeg -i input.mp4 output.avi` |
-| Trim video | `ffmpeg -i in.mp4 -ss HH:MM:SS -to HH:MM:SS -c copy out.mp4` |
+| Trim video | `ffmpeg -i in.mp4 -ss 00:00:30 -to 00:01:00 -c copy out.mp4` |
 | Extract audio | `ffmpeg -i in.mp4 -q:a 0 -map a out.mp3` |
 | Compress video | `ffmpeg -i in.mp4 -c:v libx264 -crf 28 out.mp4` |
 | Resize image | `ffmpeg -i in.jpg -vf scale=800:-1 out.jpg` |
