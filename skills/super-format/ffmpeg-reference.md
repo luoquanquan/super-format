@@ -156,9 +156,6 @@ ffmpeg -i input.jpg -vf "transpose=2" output.jpg
 ffmpeg -i input.jpg -vf "transpose=1,transpose=1" output.jpg
 # or
 ffmpeg -i input.jpg -vf "rotate=PI" output.jpg
-
-# 270° clockwise (same as 90° counter-clockwise)
-ffmpeg -i input.jpg -vf "transpose=2" output.jpg
 ```
 
 ### Watermark on Image

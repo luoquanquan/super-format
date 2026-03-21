@@ -23,7 +23,7 @@ If missing, guide user to install:
 ## Supported Operations
 
 **Video:** convert, trim, compress, watermark, subtitle, extract-audio, batch
-**Audio:** convert, trim, volume-adjust, batch
+**Audio:** convert, trim, volume, batch
 **Image:** convert, resize, rotate, watermark, batch
 
 ## Quick Reference
