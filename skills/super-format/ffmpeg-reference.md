@@ -1,19 +1,5 @@
 # ffmpeg Reference Manual
 
-## Detection & Installation
-
-```bash
-# Check if ffmpeg is installed
-ffmpeg -version
-```
-
-If not installed:
-- **macOS:** `brew install ffmpeg`
-- **Ubuntu/Debian:** `sudo apt install ffmpeg`
-- **Windows:** `winget install ffmpeg` or download from https://ffmpeg.org/download.html
-
----
-
 ## Video Operations
 
 ### Format Conversion
@@ -47,8 +33,8 @@ ffmpeg -i input.mp4 -b:v 1M output.mp4
 ffmpeg -i input.mp4 -c:v libx264 -crf 28 output.mp4
 
 # Scale resolution (keep aspect ratio)
-ffmpeg -i input.mp4 -vf scale=1280:720 output.mp4
-ffmpeg -i input.mp4 -vf scale=1280:-1 output.mp4   # auto height
+ffmpeg -i input.mp4 -c:v libx264 -vf scale=1280:720 output.mp4
+ffmpeg -i input.mp4 -c:v libx264 -vf scale=1280:-1 output.mp4   # auto height
 ```
 
 ### Watermark (Image Overlay)
