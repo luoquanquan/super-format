@@ -36,7 +36,7 @@ The user may have provided arguments in the command. Identify:
 |-----------|----------------|-----------------|
 | convert | input file, output format or filename | codec |
 | trim | input file, start time, end time | |
-| compress | input file | target bitrate, CRF value, target resolution |
+| compress | input file | target bitrate, CRF value, target resolution (defaults: CRF 23, no resize — state defaults and confirm before proceeding) |
 | watermark | input file, watermark image | position (default: bottom-right) |
 | subtitle | input file, subtitle file (.srt) | hardcoded (default) or soft track |
 | extract-audio | input file | output format (default: mp3) |
@@ -64,6 +64,10 @@ I'll run the following command:
 Proceed? (yes/no)
 ```
 
+For `batch`, show the shell loop that will be executed (e.g., `for f in *.mp4; do ffmpeg ...; done`) rather than a single-file command.
+
+If the user replies "no", ask what they'd like to change (different output filename, different parameters, etc.) and rebuild the command.
+
 Default output filename convention:
 - Single operation: `{operation}_{original_filename}` (e.g., `trimmed_video.mp4`, `compressed_video.mp4`)
 - Format conversion: use the target extension (e.g., `video.avi`)
@@ -71,13 +75,13 @@ Default output filename convention:
 
 ## Step 5: Execute
 
-Run the ffmpeg command. Show output as it runs.
+Run the ffmpeg command. Show the output when the command completes.
 
 If the command fails, show the ffmpeg error message and suggest a fix where possible (e.g., unsupported codec → suggest alternative).
 
 ## Step 6: Report
 
-On success, output:
+On success, run `ls -lh <output_file>` to get the real file size, then output:
 
 ```
 Done! Output saved to: trimmed_video.mp4
