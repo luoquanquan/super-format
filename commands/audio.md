@@ -27,7 +27,7 @@ Please install ffmpeg and run this command again.
 
 ## Step 2: Parse the Request
 
-Identify:
+The user may have provided arguments in the command. Identify:
 1. **Operation** — one of: `convert`, `trim`, `volume`, `batch`
 2. **Input file(s)** — path(s) to source file(s), or a directory for batch
 3. **Operation-specific parameters** — see table below
@@ -63,7 +63,7 @@ Proceed? (yes/no)
 
 For `batch`, show the shell loop that will be executed (e.g., `for f in *.wav; do ffmpeg ...; done`) rather than a single-file command.
 
-If the user replies "no", ask what they'd like to change and rebuild the command.
+If the user replies "no", ask what they'd like to change (different output filename, different parameters, etc.) and rebuild the command.
 
 Default output filename convention:
 - `{operation}_{original_filename}` for trim and volume (e.g., `trimmed_audio.mp3`, `volume_audio.mp3`)
@@ -73,7 +73,7 @@ Default output filename convention:
 
 Run the ffmpeg command. Show the output when the command completes.
 
-If the command fails, show the ffmpeg error and suggest a fix where possible.
+If the command fails, show the ffmpeg error and suggest a fix where possible (e.g., unsupported codec → suggest alternative).
 
 ## Step 6: Report
 
