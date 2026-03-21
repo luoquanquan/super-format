@@ -36,7 +36,7 @@ The user may have provided arguments in the command. Identify:
 |-----------|----------------|-----------------|
 | convert | input file, output format or filename | |
 | resize | input file, target width | target height (default: auto, preserves aspect ratio) |
-| rotate | input file, degrees (90, 180, 270) | |
+| rotate | input file, degrees (90 clockwise, 180, 270 clockwise) | note: 270° clockwise = 90° counter-clockwise |
 | watermark | input file, watermark image | position (default: bottom-right) |
 | batch | directory or multiple files, operation | same as operation above |
 
